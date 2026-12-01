@@ -242,13 +242,14 @@ TEXTS = {
                "simplification, polygon borders as lines and the coverage model. "
                "The source layer is not changed."),
 "rg.c2.h":    ("Чем отличается от модуля", "How it differs from the plugin"),
-"rg.c2.p":    ("Работает внутри RustGIS, у расширения своя вкладка ленты. "
+"rg.c2.p":    ("Инструменты находятся в разделе расширений панели инструментов RustGIS. "
                "Ставится из файла, пункт Install From File в окне Plugin Manager. "
                "Нужен RustGIS 0.7.0 или новее и Windows.",
-               "It runs inside RustGIS and has its own ribbon tab. It is installed "
+               "Open Plugins › Topoliner in the RustGIS Tools pane. Install it "
                "from a file, the Install From File item in the Plugin Manager "
                "window. RustGIS 0.7.0 or newer and Windows are required."),
-"rg.release": ("Выпуск 0.1.1", "Release 0.1.1"),
+"rg.release": ("Скачать расширение", "Download extension"),
+"rg.manual": ("Справочник инструментов", "Tool reference"),
 "rg.code":    ("Исходный код расширения", "Extension source code"),
 
 "docs.eyebrow":("Документация", "Documentation"),
@@ -501,7 +502,9 @@ figcaption{margin-top:10px;font-size:14px;color:var(--ink-soft)}
     </div>
     <div class="cta">
       <a class="btn btn-main" data-i18n="rg.release"
-         href="https://github.com/Valery35/topoliner-rustgis/releases/tag/rustgis-v0.1.1"></a>
+         href="https://github.com/Valery35/topoliner-rustgis/releases/latest"></a>
+      <a class="btn btn-ghost" id="rg-manual" data-i18n="rg.manual"
+         href="https://github.com/Valery35/topoliner-rustgis/blob/main/docs/tools.ru.md"></a>
       <a class="btn btn-ghost" data-i18n="rg.code"
          href="https://github.com/Valery35/topoliner-rustgis"></a>
     </div>
@@ -542,6 +545,7 @@ figcaption{margin-top:10px;font-size:14px;color:var(--ink-soft)}
 var TEXTS = __DICT__;
 
 function apply(lang){
+  document.getElementById("rg-manual").href="https://github.com/Valery35/topoliner-rustgis/blob/main/docs/tools."+lang+".md";
   var d = TEXTS[lang] || TEXTS.ru;
   document.documentElement.lang = lang;
   document.querySelectorAll('[data-i18n]').forEach(function(el){
