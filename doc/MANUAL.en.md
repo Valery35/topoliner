@@ -427,6 +427,8 @@ shows at once. If `note` holds hundreds of metres, these are not assembly defect
 
 ## 1.08 Contours into a coverage
 
+**Test two adjacent polygons.** Draw a polygon across their shared edge and extend it beyond the coverage. To keep the outer boundary, use the mode that inserts only the part inside the coverage. Compare the union areas before and after the operation and check for gaps along the shared edge. Repeat on the original layer using the mode that preserves existing polygons. Only the previously uncovered area should go to the new feature.
+
 Puts drawn contours into a polygon coverage. The contour becomes a feature of
 its own, and what happens to the neighbours is set by the overlay mode. The
 result is a new layer.
